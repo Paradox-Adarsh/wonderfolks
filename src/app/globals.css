@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+/* ========================================
+   ROOT VARIABLES
+   Off-white + mint theme, your fonts
+======================================== */
+
 :root {
-  --background: #ffffff;
+  /* Base */
+  --background: #faf6ef;
   --foreground: #171717;
+  --surface: #f3efe6;
+  --border: #e4dfd2;
+
+  /* Brand */
+  --primary: #171717;
+  --secondary: #26795e; /* deep mint: buttons, links, CTAs */
+  --accent: #9ed9bf; /* mint: highlights, icons, shapes */
+  --mint-tint: #ddf2e8; /* pale mint: hover, section bands */
+
+  /* Fonts (the --font-* sources come from next/font in layout.js) */
+  --font-logo: var(--font-bodoni);
+  --font-editorial: var(--font-cormorant);
+  --font-body: var(--font-montserrat);
 }
+
+/* ========================================
+   TAILWIND CSS 4 THEME
+   Gives you utilities like bg-accent, text-secondary, font-logo
+======================================== */
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-mint-tint: var(--mint-tint);
+
+  /* Typography */
+  --font-sans: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
+
+  --font-logo: var(--font-bodoni);
+  --font-editorial: var(--font-cormorant);
+  --font-body: var(--font-montserrat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   GLOBAL STYLES
+   (Tailwind already sets box-sizing, so no reset needed)
+======================================== */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   SELECTION
+======================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
