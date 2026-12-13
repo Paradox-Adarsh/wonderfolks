@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+
 /* EDIT YOUR LINKS + DETAILS HERE */
 const COMPANY = {
   address: "Bandra West, Mumbai, Maharashtra 400050, India",
@@ -32,6 +33,8 @@ const SOCIALS = [
   ["WhatsApp", "https://wa.me/919876543210", <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z" />],
   ["X", "https://x.com/", <path d="M4 4l16 16M20 4 4 20" />],
 ];
+
+
 
 const CSS = `
 @keyframes ft-up { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
@@ -128,6 +131,13 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [error, setError] = useState("");
+
+
+  const [currentYear,setCurrentYear] = useState(null);
+
+  useEffect(() => {
+  setCurrentYear(new Date().getFullYear());
+}, []);
 
   useEffect(() => {
     const io = new IntersectionObserver(([entry]) => {
@@ -273,7 +283,7 @@ export default function Footer() {
       </div>
 
       <div className="ft-bottom">
-        <p>&copy; {new Date().getFullYear()} Wonderfolks Travel Collective. Made for wanderers.</p>
+        <p>&copy; {currentYear ?? "2026"} Wonderfolks Travel Collective. Made for wanderers.</p>
         <ul className="ft-legal">{LEGAL.map((l) => <li key={l.label}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         <button type="button" className="ft-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
       </div>
