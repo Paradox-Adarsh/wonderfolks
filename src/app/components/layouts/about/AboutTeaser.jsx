@@ -130,7 +130,7 @@ export default function AboutTeaser() {
       data-seen={seen}
       onPointerMove={move}
       onPointerLeave={reset}
-      className="relative isolate flex min-h-[46rem] flex-col overflow-hidden bg-transparent px-6 py-14 text-white sm:px-12 lg:min-h-[52rem] lg:py-16"
+      className="relative isolate flex min-h-[36rem] flex-col overflow-hidden bg-transparent px-6 py-10 text-white sm:px-10 lg:min-h-[40rem] lg:py-12"
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
@@ -144,7 +144,7 @@ export default function AboutTeaser() {
         <span className="at-br absolute bottom-0 right-0 border-b border-r border-white/80" style={{ "--d": ".3s" }} />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-12">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-8">
         {/* TOP BAR */}
         <div className="relative flex items-start justify-between gap-6 pb-4 [text-shadow:0_1px_14px_rgba(0,0,0,.45)]">
           <p className="at-fade text-sm tracking-wide" style={{ "--d": ".5s" }}>About Wonderfolks</p>
@@ -161,23 +161,23 @@ export default function AboutTeaser() {
         {/* MIDDLE: headline over the sea, copy over the cliffs */}
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <h2 className="font-editorial font-medium leading-[.88] lg:col-span-8">
-            <span className="at-line block text-[clamp(3.25rem,10.5vw,8.5rem)]" style={parallax(-10, -6)}>
+            <span className="at-line block text-[clamp(2.5rem,7.5vw,6rem)]" style={parallax(-10, -6)}>
               <span style={{ "--d": ".7s" }}>Travel,</span>
             </span>
-            <span className="at-line block pl-[6%] text-[clamp(3.25rem,10.5vw,8.5rem)]" style={parallax(14, 4)}>
+            <span className="at-line block pl-[6%] text-[clamp(2.5rem,7.5vw,6rem)]" style={parallax(14, 4)}>
               <span style={{ "--d": ".9s" }}><em className="at-outline not-italic">considered.</em></span>
             </span>
           </h2>
 
-          <div className="relative max-w-sm pl-6 [text-shadow:0_1px_14px_rgba(0,0,0,.5)] lg:col-span-4 lg:justify-self-end">
+          <div className="relative max-w-xs pl-5 [text-shadow:0_1px_14px_rgba(0,0,0,.5)] lg:col-span-4 lg:justify-self-end">
             <span aria-hidden="true" className="at-wipe-y absolute bottom-0 left-0 top-0 w-px bg-accent" style={{ "--d": "1.3s" }} />
-            <p className="at-fade text-base leading-relaxed text-white/95" style={{ "--d": "1.4s" }}>
+            <p className="at-fade text-sm leading-relaxed text-white/95" style={{ "--d": "1.4s" }}>
               We are a travel collective crafting slower, more personal journeys: small groups, local hosts and enough time to actually be somewhere.
             </p>
 
             <Link
               href="/about"
-              className="at-fade group mt-7 inline-flex items-center gap-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+              className="at-fade group mt-5 inline-flex items-center gap-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
               style={{ "--d": "1.6s" }}
             >
               <span className="transition-colors duration-300 group-hover:text-accent">Know more</span>
@@ -191,24 +191,24 @@ export default function AboutTeaser() {
 
         {/* BOTTOM: readouts on a measured ruler, then the marquee */}
         <div>
-          <dl className="grid max-w-3xl grid-cols-3 gap-6 [text-shadow:0_1px_14px_rgba(0,0,0,.5)]">
+          <dl className="grid max-w-2xl grid-cols-3 gap-5 [text-shadow:0_1px_14px_rgba(0,0,0,.5)]">
             {STATS.map(({ label, ...c }, i) => (
               <div key={label} className="relative pl-4">
                 <span aria-hidden="true" className="at-wipe-y absolute inset-y-0 left-0 w-px bg-white/70" style={{ "--d": `${1.5 + i * 0.15}s` }} />
                 <div className="at-fade flex flex-col-reverse" style={{ "--d": `${1.6 + i * 0.15}s` }}>
                   <dt className="mt-1 text-xs text-white/85">{label}</dt>
-                  <dd className="font-editorial text-4xl font-semibold text-accent sm:text-5xl"><CountUp {...c} /></dd>
+                  <dd className="font-editorial text-3xl font-semibold text-accent sm:text-4xl"><CountUp {...c} /></dd>
                 </div>
               </div>
             ))}
           </dl>
 
-          <div className="group relative mt-6 h-6 cursor-crosshair" onPointerMove={scan}>
+          <div className="group relative mt-4 h-5 cursor-crosshair" onPointerMove={scan}>
             <div aria-hidden="true" className="at-wipe-x absolute inset-0" style={{ ...RULER, "--d": "1.5s" }} />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 w-px -translate-x-1/2 bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              style={{ left: "var(--rx, 0px)", height: "7.5rem" }}
+              style={{ left: "var(--rx, 0px)", height: "5.5rem" }}
             >
               <span className="at-scanline absolute inset-0 bg-gradient-to-t from-accent to-transparent" />
               <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-accent" />
@@ -216,14 +216,14 @@ export default function AboutTeaser() {
           </div>
 
           <ul className="sr-only">{VALUES.map((v) => <li key={v}>{v}</li>)}</ul>
-          <div aria-hidden="true" className="at-mwrap at-mask at-fade mt-5 overflow-hidden" style={{ "--d": "2s" }}>
-            <div className="at-marquee font-editorial text-5xl font-medium sm:text-6xl">
+          <div aria-hidden="true" className="at-mwrap at-mask at-fade mt-3 overflow-hidden" style={{ "--d": "2s" }}>
+            <div className="at-marquee font-editorial text-3xl font-medium sm:text-4xl">
               {[0, 1].map((k) => (
                 <div key={k} className="flex shrink-0 items-center">
                   {VALUES.map((v) => (
                     <span key={v + k} className="flex items-center">
-                      <span className="at-mtext px-8">{v}</span>
-                      <span className="font-sans text-2xl font-light text-accent">+</span>
+                      <span className="at-mtext px-6">{v}</span>
+                      <span className="font-sans text-xl font-light text-accent">+</span>
                     </span>
                   ))}
                 </div>
