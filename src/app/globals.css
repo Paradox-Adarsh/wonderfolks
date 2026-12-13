@@ -19,6 +19,8 @@
   --mint-tint: #d9f4e8; /* pale mint: hover, section bands */
   --ocean-deep: #061a2e; /* deepest blue: overlays, dark sections */
     --deep-mint: #0c3b4a; /* mint dark blue: dark cards, teaser */
+      --mint-blue: #17707f;       /* dark mint blue: cards, mid tone */
+  --mint-blue-light: #2b8f95; /* lighter mint blue: gradient highlight */
 
   /* Fonts (the --font-* sources come from next/font in layout.js) */
   --font-logo: var(--font-bodoni);
@@ -44,6 +46,8 @@
   --color-mint-tint: var(--mint-tint);
   --color-ocean-deep: var(--ocean-deep);
     --color-deep-mint: var(--deep-mint);
+      --color-mint-blue: var(--mint-blue);
+  --color-mint-blue-light: var(--mint-blue-light);
 
   /* Typography */
   --font-sans: var(--font-montserrat);

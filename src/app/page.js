@@ -4,6 +4,8 @@ import MoodBoarding from "./components/boarding/MoodBoarding";
 import { HERO_IMAGE } from "./components/layouts/data/heroData";
 import Packages from "./components/layouts/packages";
 import AboutTeaser from "./components/layouts/about/AboutTeaser";
+import Destinations from "./components/layouts/destination/Destinations";
+
 
 export default function Home() {
   return (
@@ -15,8 +17,9 @@ export default function Home() {
       </div>
 
       <Hero />
-      <Packages/>
       <AboutTeaser />
+      <Packages/>
+      <Destinations/>
 
       {/* <div className="px-4 py-10 sm:px-6">
         <div className="mx-auto max-w-7xl rounded-[2rem] border border-white/60 bg-background/90 backdrop-blur-md">
