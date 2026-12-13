@@ -8,6 +8,7 @@ import {
 
 import "./globals.css";
 import Navbar from "./components/layouts/navbar/Navbar";
+import Footer from "./components/layouts/footer";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
@@ -54,7 +55,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         <Navbar/>
         {children}
-          {/* <Navbar /> */}
+        <Footer/>
       </body>
     </html>
   );

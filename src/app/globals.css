@@ -2,21 +2,23 @@
 
 /* ========================================
    ROOT VARIABLES
-   Off-white + mint theme, your fonts
+   Mint + oceanic dark blue theme, your fonts
 ======================================== */
 
 :root {
   /* Base */
-  --background: #faf6ef;
-  --foreground: #171717;
-  --surface: #f3efe6;
-  --border: #e4dfd2;
+  --background: #f4faf8;
+  --foreground: #0a2540; /* oceanic ink: body text */
+  --surface: #e8f3f1;
+  --border: #cde2dd;
 
   /* Brand */
-  --primary: #171717;
-  --secondary: #26795e; /* deep mint: buttons, links, CTAs */
-  --accent: #9ed9bf; /* mint: highlights, icons, shapes */
-  --mint-tint: #ddf2e8; /* pale mint: hover, section bands */
+  --primary: #0a2540; /* oceanic dark blue: dark buttons, pills */
+  --secondary: #0e5f7a; /* ocean blue: links, CTAs, emphasis */
+  --accent: #8fe0c0; /* mint: highlights, icons, shapes */
+  --mint-tint: #d9f4e8; /* pale mint: hover, section bands */
+  --ocean-deep: #061a2e; /* deepest blue: overlays, dark sections */
+    --deep-mint: #0c3b4a; /* mint dark blue: dark cards, teaser */
 
   /* Fonts (the --font-* sources come from next/font in layout.js) */
   --font-logo: var(--font-bodoni);
@@ -26,7 +28,7 @@
 
 /* ========================================
    TAILWIND CSS 4 THEME
-   Gives you utilities like bg-accent, text-secondary, font-logo
+   Gives you utilities like bg-accent, text-secondary, bg-ocean-deep, font-logo
 ======================================== */
 
 @theme inline {
@@ -40,6 +42,8 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-mint-tint: var(--mint-tint);
+  --color-ocean-deep: var(--ocean-deep);
+    --color-deep-mint: var(--deep-mint);
 
   /* Typography */
   --font-sans: var(--font-montserrat);
@@ -48,6 +52,7 @@
   --font-logo: var(--font-bodoni);
   --font-editorial: var(--font-cormorant);
   --font-body: var(--font-montserrat);
+  
 }
 
 /* ========================================
